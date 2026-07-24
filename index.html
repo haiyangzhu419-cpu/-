@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>碎片拾荒 · 手绘治愈风</title>
+<style>
+/* ============================================
+   CSS 变量 - 手绘治愈风配色系统
+   ============================================ */
+:root {
+  --bg-cream: #F0E8DA;
+  --bg-warm: #E8DFCE;
+  --bg-warm-deep: #DDD2BE;
+  --text-main: #2A2623;
+  --text-light: #6B6259;
+  --accent-pink: #E8B8BA;
+  --accent-pink-deep: #C89094;
+  --accent-blue: #A8C8D8;
+  --accent-blue-deep: #88AFC8;
+  --accent-green: #B8D0B8;
+  --accent-green-deep: #98B898;
+  --accent-purple: #C8B8D0;
+  --accent-purple-deep: #A888B8;
+  --accent-yellow: #E8D8A8;
+  --accent-orange: #E8C098;
+  --shadow-soft: 0 4px 18px rgba(42, 38, 35, 0.08);
+  --shadow-lift: 0 8px 28px rgba(42, 38, 35, 0.12);
+  --border-style: 2.5px solid #2A2623;
+  --border-thin: 2px solid #2A2623;
+  --radius-soft: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --font-hand: "Marker Felt", "Bradley Hand", "Comic Sans MS", "HanziPen SC", "Xingkai SC", "STXingkai", "Kaiti SC", "KaiTi", "楷体", "Segoe Script", cursive;
+  --font-weight-bold: 700;
+}
+
+/* ============================================
+   全局重置
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-hand);
+  font-weight: var(--font-weight-bold);
+  background: var(--bg-cream);
+  color: var(--text-main);
+  font-size: 16px;
+  line-height: 1.8;
+  position: relative;
+  min-height: 100vh;
+  letter-spacing: 0.5px;
+}
+
+/* 纸张纹理背景 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0px, transparent 2px, rgba(42, 38, 35, 0.015) 2px, rgba(42, 38, 35, 0.015) 3px),
+    repeating-linear-gradient(90deg, transparent 0px, transparent 3px, rgba(42, 38, 35, 0.01) 3px, rgba(42, 38, 35, 0.01) 4px),
+    radial-gradient(ellipse at 30% 20%, rgba(42, 38, 35, 0.04) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 80%, rgba(42, 38, 35, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+button, input, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  outline: none;
+  border: none;
+  background: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ============================================
+   通用手绘风组件
+   ============================================ */
+
+/* 虚线边框容器 */
+.sketch-box {
+  border: var(--border-style);
+  border-radius: var(--radius-soft);
+  background: var(--bg-cream);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+}
+
+.sketch-box::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: var(--border-thin);
+  border-radius: calc(var(--radius-soft) - 4px);
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* 手绘按钮 */
+.sketch-btn {
+  padding: 14px 28px;
+  border: 2.5px dashed var(--text-main);
+  border-radius: var(--radius-soft);
+  background: transparent;
+  color: var(--text-main);
+  font-size: 16px;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 3px 3px 0 rgba(42, 38, 35, 0.15);
+}
+
+.sketch-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 5px 5px 0 rgba(42, 38, 35, 0.2);
+}
+
+.sketch-btn:active {
+  transform: translateY(1px);
+  box-shadow: 2px 2px 0 rgba(42, 38, 35, 0.1);
+}
+
+.sketch-btn.primary {
+  background: transparent;
+  border-color: var(--text-main);
+}
+
+.sketch-btn.secondary {
+  background: transparent;
+  border-color: var(--text-main);
+}
+
+.sketch-btn.small {
+  padding: 8px 16px;
+  font-size: 14px;
+  border-radius: var(--radius-sm);
+}
+
+/* 便签纸卡片 */
+.sticky-note {
+  position: relative;
+  padding: 20px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--text-main);
+  box-shadow: 3px 3px 0 rgba(42, 38, 35, 0.15);
+  transform: rotate(var(--rotate, 0deg));
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sticky-note:hover {
+  transform: rotate(var(--rotate, 0deg)) translateY(-4px) scale(1.02);
+  box-shadow: 5px 5px 0 rgba(42, 38, 35, 0.2);
+}
+
+.sticky-note.pink { background: #F5E0E0; border-color: var(--text-main); }
+.sticky-note.blue { background: #DDE8EF; border-color: var(--text-main); }
+.sticky-note.green { background: #E0EADF; border-color: var(--text-main); }
+.sticky-note.purple { background: #E6DFEB; border-color: var(--text-main); }
+.sticky-note.yellow { background: #F5ECD5; border-color: var(--text-main); }
+.sticky-note.orange { background: #F5E6D5; border-color: var(--text-main); }
+
+/* 标签 */
+.tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 2px solid var(--text-main);
+  margin: 2px;
+}
+
+.tag.pink { background: #F5E0E0; border-color: var(--text-main); color: var(--text-main); }
+.tag.blue { background: #DDE8EF; border-color: var(--text-main); color: var(--text-main); }
+.tag.green { background: #E0EADF; border-color: var(--text-main); color: var(--text-main); }
+.tag.purple { background: #E6DFEB; border-color: var(--text-main); color: var(--text-main); }
+.tag.yellow { background: #F5ECD5; border-color: var(--text-main); color: var(--text-main); }
+
+/* ============================================
+   页面容器与导航
+   ============================================ */
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+/* 顶部导航 */
+.nav-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px 0 24px;
+  position: relative;
+}
+
+.nav-title {
+  font-size: 30px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 6px;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: uppercase;
+}
+
+.nav-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.nav-tab {
+  padding: 10px 22px;
+  border: 2px dashed var(--text-main);
+  border-radius: var(--radius-soft);
+  background: transparent;
+  color: var(--text-light);
+  font-size: 15px;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-tab:hover {
+  background: rgba(42, 38, 35, 0.05);
+  color: var(--text-main);
+}
+
+.nav-tab.active {
+  background: transparent;
+  color: var(--text-main);
+  border-color: var(--text-main);
+  border-style: solid;
+  box-shadow: 3px 3px 0 rgba(42, 38, 35, 0.15);
+}
+
+/* 页面切换动画 */
+.page {
+  display: none;
+  animation: pageFadeIn 0.6s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   首页 - 手绘输入区
+   ============================================ */
+.home-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 10px 0;
+}
+
+.home-hero {
+  text-align: center;
+  padding: 10px 0;
+}
+
+.home-hero h2 {
+  font-size: 22px;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-light);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.notebook-input {
+  position: relative;
+  background: var(--bg-cream);
+  border: 2.5px solid var(--text-main);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  box-shadow: 4px 4px 0 rgba(42, 38, 35, 0.15);
+  overflow: hidden;
+}
+
+/* 笔记本横线 */
+.notebook-input::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 60px;
+  bottom: 20px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 39px,
+    rgba(184, 170, 155, 0.2) 39px,
+    rgba(184, 170, 155, 0.2) 40px
+  );
+  pointer-events: none;
+}
+
+/* 装订线 */
+.notebook-input::after {
+  content: '';
+  position: absolute;
+  left: 50px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--accent-pink-deep) 0px,
+    var(--accent-pink-deep) 4px,
+    transparent 4px,
+    transparent 10px
+  );
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.notebook-textarea {
+  width: 100%;
+  min-height: 240px;
+  resize: none;
+  background: transparent;
+  font-family: var(--font-hand);
+  font-size: 20px;
+  line-height: 40px;
+  padding: 0 0 0 70px;
+  color: var(--text-main);
+  position: relative;
+  z-index: 1;
+}
+
+.notebook-textarea::placeholder {
+  color: var(--text-light);
+  opacity: 0.6;
+}
+
+.tags-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+  padding-left: 70px;
+  position: relative;
+  z-index: 1;
+  min-height: 36px;
+}
+
+.tags-preview-label {
+  font-size: 13px;
+  color: var(--text-light);
+  margin-right: 4px;
+  align-self: center;
+}
+
+.home-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.home-buttons .sketch-btn {
+  flex: 1;
+  min-width: 200px;
+  padding: 18px 24px;
+  font-size: 17px;
+}
+
+.home-tip {
+  text-align: center;
+  color: var(--text-light);
+  font-size: 13px;
+  padding: 8px 0;
+  letter-spacing: 1px;
+}
+
+/* ============================================
+   个人拾荒页
+   ============================================ */
+.personal-container {
+  padding: 10px 0;
+}
+
+.personal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mode-switch {
+  display: inline-flex;
+  border: var(--border-thin);
+  border-radius: var(--radius-soft);
+  overflow: hidden;
+}
+
+.mode-switch button {
+  padding: 8px 18px;
+  font-size: 14px;
+  color: var(--text-light);
+  transition: all 0.3s ease;
+}
+
+.mode-switch button.active {
+  background: var(--accent-pink);
+  color: var(--text-main);
+}
+
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.filter-chip {
+  padding: 6px 14px;
+  border: 2px dashed var(--text-main);
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-light);
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.filter-chip.active {
+  background: transparent;
+  color: var(--text-main);
+  border-style: solid;
+  box-shadow: 2px 2px 0 rgba(42, 38, 35, 0.15);
+}
+
+/* 随机拾荒模式 */
+.random-mode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  min-height: 400px;
+}
+
+.paper-ball-wrap {
+  position: relative;
+  cursor: pointer;
+  margin-bottom: 24px;
+}
+
+.paper-ball {
+  width: 180px;
+  height: 180px;
+  animation: paperFloat 4s ease-in-out infinite;
+}
+
+@keyframes paperFloat {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+
+.paper-ball-hint {
+  color: var(--text-light);
+  font-size: 14px;
+  margin-top: 8px;
+  animation: pulseSoft 2s ease-in-out infinite;
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.random-nav {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.random-nav .sketch-btn {
+  padding: 10px 20px;
+}
+
+/* 展开的碎片 */
+.fragment-expanded {
+  max-width: 500px;
+  width: 100%;
+  animation: fragmentUnfold 0.8s ease;
+}
+
+@keyframes fragmentUnfold {
+  0% { transform: scale(0.3) rotate(-15deg); opacity: 0; }
+  60% { transform: scale(1.05) rotate(2deg); }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.fragment-content {
+  font-family: var(--font-hand);
+  font-size: 17px;
+  line-height: 2;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-bottom: 12px;
+}
+
+.fragment-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: var(--border-thin);
+}
+
+.fragment-date {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.fragment-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.action-icon-btn {
+  width: 34px;
+  height: 34px;
+  border: var(--border-thin);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-cream);
+  transition: all 0.3s ease;
+}
+
+.action-icon-btn:hover {
+  background: var(--bg-warm);
+  transform: scale(1.1);
+}
+
+.action-icon-btn.pinned {
+  background: var(--accent-yellow);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-light);
+}
+
+.empty-state .empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+/* 分类拾荒模式 */
+.category-mode {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.fragment-card {
+  cursor: pointer;
+  position: relative;
+}
+
+.fragment-card .sticky-note {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+}
+
+.fragment-card-content {
+  flex: 1;
+  font-family: var(--font-hand);
+  font-size: 15px;
+  line-height: 1.7;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  margin-bottom: 10px;
+}
+
+.fragment-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.fragment-card-tags .tag {
+  padding: 2px 8px;
+  font-size: 11px;
+}
+
+.pinned-badge {
+  position: absolute;
+  top: -8px;
+  right: 16px;
+  font-size: 20px;
+  animation: pinSway 3s ease-in-out infinite;
+}
+
+@keyframes pinSway {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+/* ============================================
+   拾荒宇宙页
+   ============================================ */
+.universe-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 600px;
+  border: 2.5px solid var(--text-main);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-cream);
+  box-shadow: 4px 4px 0 rgba(42, 38, 35, 0.15);
+}
+
+/* 星空背景 */
+.stars-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  animation: starTwinkle 3s ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* 漂浮纸团 */
+.floating-balls {
+  position: absolute;
+  inset: 0;
+}
+
+.floating-ball {
+  position: absolute;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.floating-ball:hover {
+  transform: scale(1.15);
+}
+
+.floating-ball .paper-ball {
+  animation: ballDrift var(--drift-duration, 6s) ease-in-out infinite;
+  animation-delay: var(--drift-delay, 0s);
+}
+
+@keyframes ballDrift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(10px, -15px) rotate(5deg); }
+  50% { transform: translate(-5px, -25px) rotate(-3deg); }
+  75% { transform: translate(-15px, -10px) rotate(4deg); }
+}
+
+/* 抛绳动画 */
+.rope-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.catch-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 11;
+  animation: catchPulse 0.5s ease-out forwards;
+}
+
+@keyframes catchPulse {
+  0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; border-width: 4px; }
+  50% { transform: translate(-50%, -50%) scale(1.5); opacity: 1; border-width: 3px; }
+  100% { transform: translate(-50%, -50%) scale(2); opacity: 0; border-width: 2px; }
+}
+
+.floating-ball.caught .paper-ball {
+  animation: ballCaughtShake 0.4s ease-in-out;
+}
+
+@keyframes ballCaughtShake {
+  0%, 100% { transform: scale(1); }
+  20% { transform: scale(1.2) rotate(-10deg); }
+  40% { transform: scale(0.95) rotate(8deg); }
+  60% { transform: scale(1.05) rotate(-4deg); }
+  80% { transform: scale(1) rotate(2deg); }
+}
+
+/* 底部矿工位置 */
+.miner-position {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.miner-hook {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 拾获展示区 */
+.universe-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 251, 242, 0.9);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.universe-modal.active {
+  display: flex;
+  animation: modalFadeIn 0.4s ease;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  max-width: 520px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  animation: paperUnfold 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.modal-content::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image:
+    repeating-linear-gradient(15deg, transparent 0px, transparent 30px, rgba(92, 84, 80, 0.04) 30px, rgba(92, 84, 80, 0.04) 31px),
+    repeating-linear-gradient(-25deg, transparent 0px, transparent 40px, rgba(92, 84, 80, 0.03) 40px, rgba(92, 84, 80, 0.03) 41px),
+    repeating-linear-gradient(65deg, transparent 0px, transparent 25px, rgba(92, 84, 80, 0.035) 25px, rgba(92, 84, 80, 0.035) 26px),
+    radial-gradient(ellipse at 20% 30%, rgba(92, 84, 80, 0.06) 0%, transparent 40%),
+    radial-gradient(ellipse at 70% 60%, rgba(92, 84, 80, 0.05) 0%, transparent 35%),
+    radial-gradient(ellipse at 50% 85%, rgba(92, 84, 80, 0.04) 0%, transparent 30%);
+  opacity: 0.9;
+}
+
+.modal-content::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow:
+    inset 8px 0 12px -8px rgba(92, 84, 80, 0.1),
+    inset -8px 0 12px -8px rgba(92, 84, 80, 0.1),
+    inset 0 8px 12px -8px rgba(92, 84, 80, 0.08),
+    inset 0 -8px 12px -8px rgba(92, 84, 80, 0.08);
+}
+
+@keyframes paperUnfold {
+  0% {
+    transform: scale(0.15) rotate(-25deg) skewX(10deg) skewY(5deg);
+    opacity: 0;
+    border-radius: 50%;
+  }
+  20% {
+    transform: scale(0.3) rotate(-15deg) skewX(5deg) skewY(3deg);
+    opacity: 0.6;
+  }
+  40% {
+    transform: scale(0.6) rotate(8deg) skewX(-3deg) skewY(-2deg);
+    opacity: 0.9;
+  }
+  60% {
+    transform: scale(0.9) rotate(-3deg) skewX(1deg);
+  }
+  80% {
+    transform: scale(1.03) rotate(1deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg) skewX(0) skewY(0);
+    opacity: 1;
+    border-radius: 10px;
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--text-main);
+  border-radius: 50%;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: var(--font-weight-bold);
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.modal-close:hover {
+  background: rgba(42, 38, 35, 0.1);
+  transform: rotate(90deg);
+}
+
+/* 评论区 */
+.comments-section {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 2px dashed var(--text-main);
+}
+
+.comments-title {
+  font-size: 15px;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-light);
+  margin-bottom: 12px;
+}
+
+.comment-input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.comment-input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 2px solid var(--text-main);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-family: var(--font-hand);
+  font-weight: var(--font-weight-bold);
+  font-size: 14px;
+  resize: none;
+  min-height: 40px;
+}
+
+.comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.comment-item {
+  padding: 12px;
+  background: transparent;
+  border: 2px solid var(--text-main);
+  border-radius: var(--radius-sm);
+  box-shadow: 2px 2px 0 rgba(42, 38, 35, 0.1);
+}
+
+.comment-text {
+  font-family: var(--font-hand);
+  font-weight: var(--font-weight-bold);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 6px;
+}
+
+.comment-ai-reply {
+  padding: 10px;
+  background: #DDE8EF;
+  border: 2px dashed var(--text-main);
+  border-radius: var(--radius-sm);
+  margin-top: 8px;
+  font-family: var(--font-hand);
+  font-size: 13px;
+  color: #487898;
+  line-height: 1.7;
+}
+
+.comment-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+.ai-reply-btn {
+  font-size: 11px;
+  padding: 3px 10px;
+  border: var(--border-thin);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-light);
+  transition: all 0.3s ease;
+}
+
+.ai-reply-btn:hover {
+  background: var(--accent-blue);
+  color: var(--text-main);
+}
+
+.universe-settings {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.setting-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-light);
+  cursor: pointer;
+  padding: 6px 12px;
+  border: var(--border-thin);
+  border-radius: var(--radius-sm);
+}
+
+.setting-toggle input {
+  accent-color: var(--accent-pink-deep);
+}
+
+.universe-stats {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  font-size: 13px;
+  color: var(--text-light);
+  z-index: 3;
+  background: rgba(255, 251, 242, 0.7);
+  padding: 6px 12px;
+  border: var(--border-thin);
+  border-radius: var(--radius-sm);
+}
+
+/* ============================================
+   SVG 图标样式
+   ============================================ */
+.icon-svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-svg.small { width: 16px; height: 16px; }
+.icon-svg.large { width: 28px; height: 28px; }
+
+/* ============================================
+   Toast 提示
+   ============================================ */
+.toast {
+  position: fixed;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-80px);
+  padding: 12px 24px;
+  background: var(--bg-warm);
+  border: var(--border-thin);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lift);
+  z-index: 1000;
+  font-size: 14px;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================
+   响应式适配
+   ============================================ */
+@media (max-width: 768px) {
+  .app {
+    padding: 12px;
+  }
+
+  .nav-title {
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+
+  .nav-tab {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  .notebook-input {
+    padding: 20px 16px;
+  }
+
+  .notebook-input::after {
+    left: 24px;
+  }
+
+  .notebook-textarea {
+    padding-left: 40px;
+    font-size: 16px;
+    line-height: 32px;
+    min-height: 160px;
+  }
+
+  .tags-preview {
+    padding-left: 40px;
+  }
+
+  .home-buttons {
+    flex-direction: column;
+  }
+
+  .home-buttons .sketch-btn {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .category-mode {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .paper-ball {
+    width: 140px;
+    height: 140px;
+  }
+
+  .universe-wrap {
+    min-height: 500px;
+  }
+
+  .sticky-note {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-tabs {
+    gap: 4px;
+  }
+
+  .nav-tab {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .nav-tab svg {
+    display: none;
+  }
+
+  .fragment-actions {
+    gap: 4px;
+  }
+
+  .action-icon-btn {
+    width: 30px;
+    height: 30px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- SVG 图标定义（手绘风） -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- 纸团图标 -->
+    <symbol id="icon-paperball" viewBox="0 0 100 100">
+      <path d="M20,25 Q10,40 15,60 Q12,75 25,85 Q40,92 55,88 Q72,93 82,80 Q92,65 85,48 Q90,30 75,18 Q58,8 42,15 Q25,10 20,25Z"
+            fill="#F8F0E3" stroke="#8A8078" stroke-width="2"/>
+      <path d="M25,35 Q35,30 45,38 Q55,32 65,40" fill="none" stroke="#C8BFB5" stroke-width="1.5"/>
+      <path d="M30,55 Q40,48 50,56 Q60,50 70,58" fill="none" stroke="#C8BFB5" stroke-width="1.5"/>
+      <path d="M22,70 Q35,65 48,72 Q60,66 75,72" fill="none" stroke="#C8BFB5" stroke-width="1.5"/>
+      <path d="M40,20 Q45,28 42,38" fill="none" stroke="#C8BFB5" stroke-width="1.5"/>
+      <path d="M65,22 Q62,32 68,42" fill="none" stroke="#C8BFB5" stroke-width="1.5"/>
+    </symbol>
+
+    <!-- 回形针（置顶） -->
+    <symbol id="icon-pin" viewBox="0 0 24 24">
+      <path d="M15,3 L6,12 Q4,14 6,16 Q8,18 10,16 L16,10" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M9,6 L17,14 Q19,16 17,18 Q15,20 13,18 L8,13" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+
+    <!-- 收纳盒（归档） -->
+    <symbol id="icon-archive" viewBox="0 0 24 24">
+      <path d="M3,7 L21,7 L21,20 L3,20 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M3,7 L5,3 L19,3 L21,7" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M9,12 L15,12" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+
+    <!-- 橡皮擦（删除） -->
+    <symbol id="icon-delete" viewBox="0 0 24 24">
+      <path d="M4,16 L10,10 L18,18 L12,22 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M10,10 L16,4 L20,8 L14,14" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M7,13 L17,13" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+
+    <!-- 星星 -->
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <path d="M12,3 L14.5,9 L21,9.5 L16,14 L17.5,21 L12,17.5 L6.5,21 L8,14 L3,9.5 L9.5,9 Z"
+            fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+
+    <!-- 首页图标 -->
+    <symbol id="icon-home" viewBox="0 0 24 24">
+      <path d="M3,11 L12,3 L21,11" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M5,10 L5,20 L19,20 L19,10" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M10,20 L10,14 L14,14 L14,20" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+
+    <!-- 袋子图标 -->
+    <symbol id="icon-bag" viewBox="0 0 24 24">
+      <path d="M5,8 L19,8 L20,21 L4,21 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M9,8 Q9,4 12,4 Q15,4 15,8" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+
+    <!-- 宇宙图标 -->
+    <symbol id="icon-universe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+      <ellipse cx="12" cy="12" rx="9" ry="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <ellipse cx="12" cy="12" rx="3.5" ry="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="12" cy="12" r="2" fill="currentColor"/>
+    </symbol>
+
+    <!-- 钩子图标（黄金矿工） -->
+    <symbol id="icon-hook" viewBox="0 0 40 40">
+      <path d="M20,2 L20,25" fill="none" stroke="#5C5450" stroke-width="2"/>
+      <path d="M20,25 Q20,35 12,35 Q6,35 6,30" fill="none" stroke="#5C5450" stroke-width="2.5"/>
+      <path d="M20,10 Q24,10 24,14 Q24,18 20,18" fill="none" stroke="#5C5450" stroke-width="1.5"/>
+    </symbol>
+
+    <!-- 关闭图标 -->
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M6,6 L18,18" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M18,6 L6,18" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+
+    <!-- 上一个 -->
+    <symbol id="icon-prev" viewBox="0 0 24 24">
+      <path d="M15,6 L8,12 L15,18" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+
+    <!-- 下一个 -->
+    <symbol id="icon-next" viewBox="0 0 24 24">
+      <path d="M9,6 L16,12 L9,18" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+
+    <!-- 刷新 -->
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <path d="M20,12 Q20,17 15,19 Q10,21 6,17 Q2,13 6,9 Q9,5 13,6" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M15,3 L15,7 L19,7" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+
+    <!-- 发送 -->
+    <symbol id="icon-send" viewBox="0 0 24 24">
+      <path d="M3,11 L21,3 L13,21 L11,13 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+
+    <!-- AI 图标 -->
+    <symbol id="icon-ai" viewBox="0 0 24 24">
+      <path d="M12,2 L14,8 L20,8 L15,12 L17,18 L12,14 L7,18 L9,12 L4,8 L10,8 Z"
+            fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <!-- 顶部标题 -->
+  <header class="nav-bar">
+    <h1 class="nav-title">
+      <svg class="icon-svg large" style="color:var(--accent-pink-deep)"><use href="#icon-paperball"/></svg>
+      碎片拾荒
+    </h1>
+  </header>
+
+  <!-- 导航 Tab -->
+  <nav class="nav-tabs" id="navTabs">
+    <button class="nav-tab active" data-route="/">
+      <svg class="icon-svg small"><use href="#icon-home"/></svg>
+      写点什么
+    </button>
+    <button class="nav-tab" data-route="/personal">
+      <svg class="icon-svg small"><use href="#icon-bag"/></svg>
+      我的拾荒袋
+    </button>
+    <button class="nav-tab" data-route="/universe">
+      <svg class="icon-svg small"><use href="#icon-universe"/></svg>
+      拾荒宇宙
+    </button>
+  </nav>
+
+  <!-- =====================================
+       页面 1: 首页
+       ===================================== -->
+  <section class="page active" id="page-home">
+    <div class="home-container">
+      <div class="home-hero">
+        <h2>今天想记录点什么碎片呢？</h2>
+      </div>
+
+      <div class="notebook-input">
+        <textarea
+          class="notebook-textarea"
+          id="fragmentInput"
+          placeholder="在这里写下你此刻的心情、感悟、一句话，或者任何想存起来的碎片...&#10;&#10;比如：&#10;今天阳光很好，晒在身上暖暖的&#10;路边看到一只胖胖的橘猫在打瞌睡"
+          maxlength="500"
+        ></textarea>
+
+        <div class="tags-preview" id="tagsPreview">
+          <span class="tags-preview-label">AI 识别标签：</span>
+        </div>
+      </div>
+
+      <div class="home-buttons">
+        <button class="sketch-btn primary" id="savePersonalBtn">
+          <svg class="icon-svg"><use href="#icon-bag"/></svg>
+          存入我的拾荒袋
+        </button>
+        <button class="sketch-btn secondary" id="saveUniverseBtn">
+          <svg class="icon-svg"><use href="#icon-universe"/></svg>
+          扔进拾荒宇宙
+        </button>
+      </div>
+
+      <p class="home-tip">✿ 所有碎片仅保存在你的浏览器中，放心书写 ✿</p>
+    </div>
+  </section>
+
+  <!-- =====================================
+       页面 2: 个人拾荒页
+       ===================================== -->
+  <section class="page" id="page-personal">
+    <div class="personal-container">
+      <div class="personal-header">
+        <div class="mode-switch" id="modeSwitch">
+          <button class="active" data-mode="random">✦ 随机拾荒</button>
+          <button data-mode="category">❏ 分类拾荒</button>
+        </div>
+        <div>
+          <button class="sketch-btn small" id="showArchivedBtn">
+            <svg class="icon-svg small"><use href="#icon-archive"/></svg>
+            查看归档
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="categoryFilters">
+        <button class="filter-chip active" data-filter="all">全部</button>
+      </div>
+
+      <!-- 随机拾荒模式 -->
+      <div class="random-mode" id="randomMode">
+        <div class="paper-ball-wrap" id="randomPaperBall">
+          <svg class="paper-ball" viewBox="0 0 100 100">
+            <use href="#icon-paperball"/>
+          </svg>
+        </div>
+        <p class="paper-ball-hint">点击纸团，展开今日份的碎片 ✨</p>
+        <div class="random-nav" id="randomNav" style="display:none">
+          <button class="sketch-btn small" id="prevFragmentBtn">
+            <svg class="icon-svg small"><use href="#icon-prev"/></svg>
+            上一个
+          </button>
+          <button class="sketch-btn small" id="shuffleBtn">
+            <svg class="icon-svg small"><use href="#icon-refresh"/></svg>
+            换一个
+          </button>
+          <button class="sketch-btn small" id="nextFragmentBtn">
+            下一个
+            <svg class="icon-svg small"><use href="#icon-next"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 分类拾荒模式 -->
+      <div class="category-mode" id="categoryMode" style="display:none"></div>
+
+      <!-- 空状态 -->
+      <div class="empty-state" id="personalEmpty" style="display:none">
+        <div class="empty-icon">
+          <svg class="icon-svg" style="width:60px;height:60px;color:var(--text-light)"><use href="#icon-paperball"/></svg>
+        </div>
+        <p>拾荒袋还是空的呢 ~</p>
+        <p style="font-size:13px;margin-top:8px;opacity:0.7">去首页写下第一个碎片吧 ✿</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================
+       页面 3: 拾荒宇宙页
+       ===================================== -->
+  <section class="page" id="page-universe">
+    <div class="universe-settings">
+      <label class="setting-toggle">
+        <input type="checkbox" id="aiReplyToggle" checked>
+        <svg class="icon-svg small"><use href="#icon-ai"/></svg>
+        开启AI暖心回复
+      </label>
+    </div>
+
+    <div class="universe-wrap" id="universeWrap">
+      <div class="universe-stats" id="universeStats">宇宙中漂浮着 0 个碎片</div>
+      <div class="stars-layer" id="starsLayer"></div>
+      <div class="floating-balls" id="floatingBalls"></div>
+      <svg class="rope-canvas" id="ropeCanvas"></svg>
+      <div class="miner-position">
+        <svg class="miner-hook" viewBox="0 0 40 40">
+          <use href="#icon-hook"/>
+        </svg>
+      </div>
+    </div>
+
+    <p class="home-tip" style="margin-top:16px">
+      ✦ 点击漂浮的纸团，抛下钩子拾取别人的碎片 ✦
+    </p>
+  </section>
+</div>
+
+<!-- 宇宙模态框 -->
+<div class="universe-modal" id="universeModal">
+  <div class="modal-content sticky-note" id="modalSticky" style="position:relative">
+    <button class="modal-close" id="modalClose">
+      <svg class="icon-svg small"><use href="#icon-close"/></svg>
+    </button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================
+   工具函数
+   ============================================ */
+const Utils = {
+  uuid() {
+    return 'id-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
+  },
+
+  formatDate(ts) {
+    const d = new Date(ts);
+    return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  },
+
+  randomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  },
+
+  randomChoice(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  },
+
+  colors: ['pink', 'blue', 'green', 'purple', 'yellow', 'orange'],
+
+  randomColor() {
+    return Utils.randomChoice(Utils.colors);
+  }
+};
+
+/* ============================================
+   本地数据存储模块
+   ============================================ */
+const Store = {
+  KEY_PERSONAL: 'shihu_personal_fragments',
+  KEY_UNIVERSE: 'shihu_universe_fragments',
+  KEY_SETTINGS: 'shihu_settings',
+
+  getPersonal() {
+    const raw = localStorage.getItem(this.KEY_PERSONAL);
+    return raw ? JSON.parse(raw) : [];
+  },
+
+  savePersonal(list) {
+    localStorage.setItem(this.KEY_PERSONAL, JSON.stringify(list));
+  },
+
+  addPersonal(fragment) {
+    const list = this.getPersonal();
+    list.unshift(fragment);
+    this.savePersonal(list);
+  },
+
+  updatePersonal(id, updates) {
+    const list = this.getPersonal();
+    const idx = list.findIndex(f => f.id === id);
+    if (idx !== -1) {
+      list[idx] = { ...list[idx], ...updates };
+      this.savePersonal(list);
+    }
+  },
+
+  deletePersonal(id) {
+    const list = this.getPersonal().filter(f => f.id !== id);
+    this.savePersonal(list);
+  },
+
+  getUniverse() {
+    const raw = localStorage.getItem(this.KEY_UNIVERSE);
+    if (raw) return JSON.parse(raw);
+    const seed = this.getSeedUniverse();
+    this.saveUniverse(seed);
+    return seed;
+  },
+
+  saveUniverse(list) {
+    localStorage.setItem(this.KEY_UNIVERSE, JSON.stringify(list));
+  },
+
+  addUniverse(fragment) {
+    const list = this.getUniverse();
+    list.unshift(fragment);
+    this.saveUniverse(list);
+  },
+
+  updateUniverse(id, updates) {
+    const list = this.getUniverse();
+    const idx = list.findIndex(f => f.id === id);
+    if (idx !== -1) {
+      list[idx] = { ...list[idx], ...updates };
+      this.saveUniverse(list);
+    }
+  },
+
+  getSettings() {
+    const raw = localStorage.getItem(this.KEY_SETTINGS);
+    return raw ? JSON.parse(raw) : { aiReplyEnabled: true };
+  },
+
+  saveSettings(s) {
+    localStorage.setItem(this.KEY_SETTINGS, JSON.stringify(s));
+  },
+
+  getSeedUniverse() {
+    const seeds = [
+      { content: '今天在地铁站看到一个小女孩给流浪猫喂火腿肠，心都化了。这个世界还是有很多温柔的角落呀。', tags: ['温暖', '日常'], color: 'pink' },
+      { content: '读到一句话："你不用变得很外向，内向挺好的，但需要你发言的时候，一定要勇敢。" 共勉。', tags: ['成长', '语录'], color: 'blue' },
+      { content: '傍晚的天空是粉紫色的，像打翻了的水彩盒。停下来看了五分钟，心情莫名平静了。', tags: ['治愈', '风景'], color: 'purple' },
+      { content: '今天给自己煮了一碗面，加了两个荷包蛋。一个人的生活也要好好吃饭呀。', tags: ['生活', '美食'], color: 'yellow' },
+      { content: '翻到了三年前的日记，那时候的烦恼现在看来都不算什么了。时间真的是良药。', tags: ['感悟', '时间'], color: 'green' },
+      { content: '楼下的花开了，白白的一簇簇，不知道叫什么名字，但很好看。春天真好。', tags: ['自然', '春天'], color: 'pink' },
+      { content: '"慢慢来，比较快。" 最近终于理解了这句话的意思。', tags: ['语录', '心态'], color: 'blue' },
+      { content: '朋友寄来了手写信，信封上还贴了好多可爱的贴纸。被人惦记的感觉真好。', tags: ['友情', '感动'], color: 'purple' },
+      { content: '今天的月亮特别圆，像个甜甜的月饼。想把它分享给远方的家人。', tags: ['思念', '夜晚'], color: 'yellow' },
+      { content: '学会了做拿铁！虽然奶泡打得还不太好，但喝着自己做的咖啡，觉得很有成就感。', tags: ['成长', '咖啡'], color: 'orange' },
+      { content: '雨后的空气里有青草和泥土的味道，深呼吸一口，好像所有的疲惫都被冲走了。', tags: ['自然', '治愈'], color: 'green' },
+      { content: '在图书馆发现了一本很老的诗集，扉页有人写了一行小字："愿你被温柔以待。"', tags: ['书籍', '温柔'], color: 'pink' },
+      { content: '今天走了一万步，看到了好多平时没注意到的风景。原来慢下来，世界会变得不一样。', tags: ['生活', '感悟'], color: 'blue' },
+      { content: '奶奶打电话来，说家里的橘子熟了，要寄给我。突然好想回家。', tags: ['家人', '思念'], color: 'orange' },
+      { content: '终于把拖延了好久的事情做完了！原来行动起来比想象中简单多了。', tags: ['成长', '行动'], color: 'green' },
+      { content: '今天的晚霞是橘色的，像是天空在温柔地说晚安。', tags: ['风景', '治愈'], color: 'yellow' },
+    ];
+    return seeds.map(s => ({
+      id: Utils.uuid(),
+      content: s.content,
+      tags: s.tags,
+      color: s.color,
+      createdAt: Date.now() - Utils.randomInt(1, 90) * 86400000,
+      isPinned: false,
+      isArchived: false,
+      source: 'universe',
+      comments: []
+    }));
+  }
+};
+
+/* ============================================
+   AI 引擎（本地关键词规则）
+   ============================================ */
+const AIEngine = {
+  tagRules: {
+    '心情': [/开心|高兴|快乐|愉快|好心情|难过|伤心|忧郁|烦躁|郁闷|焦虑|平静|放松|安心/],
+    '治愈': [/治愈|温暖|温柔|美好|舒服|宁静|平静|阳光|月光|晚霞/],
+    '日常': [/今天|早上|中午|晚上|下班|上班|地铁|公交|路上/],
+    '成长': [/成长|学习|努力|进步|坚持|改变|突破|学会|克服/],
+    '语录': [/一句话|读到|看到|听说|写道|：|"/],
+    '风景': [/天空|云|夕阳|晚霞|月亮|星星|海|山|树|花|雨|雪/],
+    '美食': [/吃|饭|面|咖啡|奶茶|蛋糕|甜点|好吃|美食|煮/],
+    '思念': [/想|想念|思念|牵挂|家人|朋友|故乡|回家/],
+    '感动': [/感动|泪目|哭了|温暖到|心软/],
+    '友情': [/朋友|闺蜜|兄弟|同学|伙伴/],
+    '家人': [/妈妈|爸爸|奶奶|爷爷|爸妈|家人|家里/],
+    '自然': [/自然|花草|树|风|雨|天气|春天|夏天|秋天|冬天/],
+    '书籍': [/书|读书|阅读|图书馆|书店|文字/],
+    '生活': [/生活|日子|一个人|两个人|小家/],
+    '行动': [/做了|完成|行动|开始|终于|决定/],
+  },
+
+  aiReplyTemplates: [
+    '谢谢你分享这份心情，愿你被温柔以待 🌸',
+    '每一个碎片都是生活的小确幸，谢谢你让我看见 ✨',
+    '这个瞬间一定很特别吧，被你记录下来了真好 💫',
+    '愿你今天也有好心情，生活明朗，万物可爱 🌿',
+    '你的文字让我想起了很多美好的事情，谢谢你 🍃',
+    '生活的美好往往藏在这些小细节里，你真的很用心呀 🌼',
+    '把这份温暖传递下去，世界会变得更柔软的 💗',
+    '看到你的文字，我也觉得心里暖暖的 ☀️',
+    '愿所有的美好都如期而至，你值得最好的一切 🌈',
+    '谢谢你的分享，让这个宇宙又多了一点温柔 🕊️',
+  ],
+
+  classify(content) {
+    if (!content || !content.trim()) return [];
+    const text = content.trim();
+    const tags = new Set();
+
+    for (const [tag, patterns] of Object.entries(this.tagRules)) {
+      for (const pattern of patterns) {
+        if (pattern.test(text)) {
+          tags.add(tag);
+          break;
+        }
+      }
+    }
+
+    if (tags.size === 0) {
+      tags.add('心情碎片');
+    }
+
+    return Array.from(tags).slice(0, 3);
+  },
+
+  generateReply() {
+    return Utils.randomChoice(this.aiReplyTemplates);
+  }
+};
+
+/* ============================================
+   路由模块
+   ============================================ */
+const Router = {
+  routes: {
+    '/': 'page-home',
+    '/personal': 'page-personal',
+    '/universe': 'page-universe'
+  },
+
+  init() {
+    window.addEventListener('hashchange', () => this.navigate());
+    document.querySelectorAll('[data-route]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        location.hash = tab.dataset.route;
+      });
+    });
+    this.navigate();
+  },
+
+  navigate() {
+    const hash = location.hash.replace('#', '') || '/';
+    const pageId = this.routes[hash] || 'page-home';
+
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId)?.classList.add('active');
+
+    document.querySelectorAll('.nav-tab').forEach(t => {
+      t.classList.toggle('active', t.dataset.route === hash);
+    });
+
+    if (hash === '/personal') Renderer.renderPersonal();
+    if (hash === '/universe') Renderer.renderUniverse();
+  }
+};
+
+/* ============================================
+   动画模块
+   ============================================ */
+const Animator = {
+  throwRope(startX, startY, targetX, targetY, ballEl, callback) {
+    const svg = document.getElementById('ropeCanvas');
+    const wrap = document.getElementById('universeWrap');
+    const rect = wrap.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+    const sx = startX, sy = startY;
+    const mx = (sx + targetX) / 2;
+    const my = Math.max(sy, targetY) + 60;
+    const ex = targetX, ey = targetY;
+
+    let progress = 0;
+    const duration = 600;
+    const startTime = performance.now();
+
+    function animate(now) {
+      progress = Math.min((now - startTime) / duration, 1);
+      const t = progress;
+      const cx = (1-t)*(1-t)*sx + 2*(1-t)*t*mx + t*t*ex;
+      const cy = (1-t)*(1-t)*sy + 2*(1-t)*t*my + t*t*ey;
+
+      svg.innerHTML = `
+        <path d="M ${sx} ${sy} Q ${mx} ${my + (1-t)*40} ${cx} ${cy}"
+              fill="none" stroke="#8A8078" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round"/>
+        <circle cx="${cx}" cy="${cy}" r="8" fill="none" stroke="#8A8078" stroke-width="2"/>
+        <path d="M ${cx - 6} ${cy + 2} Q ${cx} ${cy + 12} ${cx + 6} ${cy + 2}" fill="none" stroke="#5C5450" stroke-width="2.5" stroke-linecap="round"/>
+      `;
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        Animator.showCatchEffect(targetX, targetY, ballEl);
+        setTimeout(() => {
+          Animator.pullRope(sx, sy, targetX, targetY, callback);
+        }, 300);
+      }
+    }
+    requestAnimationFrame(animate);
+  },
+
+  showCatchEffect(x, y, ballEl) {
+    const wrap = document.getElementById('universeWrap');
+    if (ballEl) {
+      ballEl.classList.add('caught');
+      setTimeout(() => ballEl.classList.remove('caught'), 500);
+    }
+
+    const colors = ['#E8A8AB', '#98C0D8', '#A8CFA8', '#BFA8CF', '#D4C088'];
+    for (let i = 0; i < 3; i++) {
+      const ring = document.createElement('div');
+      ring.className = 'catch-ring';
+      const size = 50 + i * 20;
+      ring.style.left = x + 'px';
+      ring.style.top = y + 'px';
+      ring.style.width = size + 'px';
+      ring.style.height = size + 'px';
+      ring.style.border = `3px solid ${colors[i % colors.length]}`;
+      ring.style.animationDelay = (i * 0.1) + 's';
+      wrap.appendChild(ring);
+      setTimeout(() => ring.remove(), 800);
+    }
+  },
+
+  pullRope(startX, startY, targetX, targetY, callback) {
+    const svg = document.getElementById('ropeCanvas');
+    const wrap = document.getElementById('universeWrap');
+    const rect = wrap.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+
+    let progress = 0;
+    const duration = 800;
+    const startTime = performance.now();
+    const mx = (startX + targetX) / 2;
+
+    function animate(now) {
+      progress = Math.min((now - startTime) / duration, 1);
+      const t = 1 - progress;
+      const cx = targetX + (startX - targetX) * progress;
+      const cy = targetY + (startY - targetY) * progress;
+      const cmy = Math.max(startY, cy) + 40 * t;
+
+      svg.innerHTML = `
+        <path d="M ${startX} ${startY} Q ${mx} ${cmy} ${cx} ${cy}"
+              fill="none" stroke="#8A8078" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round"/>
+      `;
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        svg.innerHTML = '';
+        callback && callback();
+      }
+    }
+    requestAnimationFrame(animate);
+  },
+
+  showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+};
+
+/* ============================================
+   渲染模块
+   ============================================ */
+const Renderer = {
+  currentMode: 'random',
+  currentFilter: 'all',
+  showArchived: false,
+  randomIndex: 0,
+  randomList: [],
+
+  /* ---- 标签渲染 ---- */
+  renderTags(tags) {
+    return tags.map((tag, i) => {
+      const colors = ['pink', 'blue', 'green', 'purple', 'yellow'];
+      const color = colors[i % colors.length];
+      return `<span class="tag ${color}">#${tag}</span>`;
+    }).join('');
+  },
+
+  /* ---- 个人拾荒页 ---- */
+  renderPersonal() {
+    let list = Store.getPersonal().filter(f => this.showArchived ? f.isArchived : !f.isArchived);
+
+    // 置顶排序
+    list.sort((a, b) => (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0) || b.createdAt - a.createdAt);
+
+    // 分类筛选
+    if (this.currentFilter !== 'all') {
+      list = list.filter(f => f.tags.includes(this.currentFilter));
+    }
+
+    // 更新分类筛选条
+    this.renderCategoryFilters();
+
+    const emptyEl = document.getElementById('personalEmpty');
+    const randomModeEl = document.getElementById('randomMode');
+    const categoryModeEl = document.getElementById('categoryMode');
+
+    if (list.length === 0) {
+      emptyEl.style.display = 'block';
+      randomModeEl.style.display = 'none';
+      categoryModeEl.style.display = 'none';
+      return;
+    }
+
+    emptyEl.style.display = 'none';
+
+    if (this.currentMode === 'random') {
+      this.renderRandomMode(list);
+      randomModeEl.style.display = 'flex';
+      categoryModeEl.style.display = 'none';
+    } else {
+      this.renderCategoryMode(list);
+      randomModeEl.style.display = 'none';
+      categoryModeEl.style.display = 'grid';
+    }
+  },
+
+  renderCategoryFilters() {
+    const list = Store.getPersonal();
+    const allTags = new Set();
+    list.forEach(f => f.tags.forEach(t => allTags.add(t)));
+
+    const bar = document.getElementById('categoryFilters');
+    bar.innerHTML = `<button class="filter-chip ${this.currentFilter === 'all' ? 'active' : ''}" data-filter="all">全部</button>`;
+
+    Array.from(allTags).forEach(tag => {
+      const btn = document.createElement('button');
+      btn.className = `filter-chip ${this.currentFilter === tag ? 'active' : ''}`;
+      btn.dataset.filter = tag;
+      btn.textContent = `#${tag}`;
+      btn.addEventListener('click', () => {
+        this.currentFilter = tag;
+        this.renderPersonal();
+      });
+      bar.appendChild(btn);
+    });
+
+    bar.querySelector('[data-filter="all"]').addEventListener('click', () => {
+      this.currentFilter = 'all';
+      this.renderPersonal();
+    });
+  },
+
+  renderRandomMode(list) {
+    this.randomList = list;
+    if (this.randomIndex >= list.length) this.randomIndex = 0;
+
+    const wrap = document.getElementById('randomPaperBall');
+    const hint = document.querySelector('.paper-ball-hint');
+    const nav = document.getElementById('randomNav');
+
+    wrap.innerHTML = `<svg class="paper-ball" viewBox="0 0 100 100"><use href="#icon-paperball"/></svg>`;
+    hint.style.display = 'block';
+    nav.style.display = 'none';
+
+    wrap.onclick = () => {
+      const fragment = list[this.randomIndex];
+      this.showExpandedFragment(wrap, fragment);
+    };
+  },
+
+  showExpandedFragment(container, fragment) {
+    const hint = document.querySelector('.paper-ball-hint');
+    const nav = document.getElementById('randomNav');
+    hint.style.display = 'none';
+    nav.style.display = 'flex';
+
+    container.innerHTML = `
+      <div class="fragment-expanded sticky-note ${fragment.color}" style="--rotate:${Utils.randomInt(-2, 2)}deg">
+        ${fragment.isPinned ? '<div class="pinned-badge">📎</div>' : ''}
+        <div class="fragment-content">${this.escapeHtml(fragment.content)}</div>
+        <div class="fragment-card-tags">${this.renderTags(fragment.tags)}</div>
+        <div class="fragment-meta">
+          <span class="fragment-date">${Utils.formatDate(fragment.createdAt)}</span>
+          <div class="fragment-actions">
+            <button class="action-icon-btn ${fragment.isPinned ? 'pinned' : ''}" data-action="pin" title="${fragment.isPinned ? '取消置顶' : '置顶'}">
+              <svg class="icon-svg small"><use href="#icon-pin"/></svg>
+            </button>
+            <button class="action-icon-btn" data-action="archive" title="${fragment.isArchived ? '取消归档' : '归档'}">
+              <svg class="icon-svg small"><use href="#icon-archive"/></svg>
+            </button>
+            <button class="action-icon-btn" data-action="delete" title="删除">
+              <svg class="icon-svg small"><use href="#icon-delete"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    container.onclick = null;
+    container.querySelectorAll('[data-action]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.handleFragmentAction('personal', fragment.id, btn.dataset.action);
+      });
+    });
+  },
+
+  renderCategoryMode(list) {
+    const grid = document.getElementById('categoryMode');
+    grid.innerHTML = list.map(f => `
+      <div class="fragment-card" data-id="${f.id}">
+        <div class="sticky-note ${f.color}" style="--rotate:${Utils.randomInt(-3, 3)}deg">
+          ${f.isPinned ? '<div class="pinned-badge">📎</div>' : ''}
+          <div class="fragment-card-content">${this.escapeHtml(f.content)}</div>
+          <div class="fragment-card-tags">${this.renderTags(f.tags)}</div>
+          <div class="fragment-meta">
+            <span class="fragment-date">${Utils.formatDate(f.createdAt)}</span>
+            <div class="fragment-actions">
+              <button class="action-icon-btn ${f.isPinned ? 'pinned' : ''}" data-action="pin" title="置顶">
+                <svg class="icon-svg small"><use href="#icon-pin"/></svg>
+              </button>
+              <button class="action-icon-btn" data-action="archive" title="归档">
+                <svg class="icon-svg small"><use href="#icon-archive"/></svg>
+              </button>
+              <button class="action-icon-btn" data-action="delete" title="删除">
+                <svg class="icon-svg small"><use href="#icon-delete"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    grid.querySelectorAll('.fragment-card').forEach(card => {
+      card.querySelectorAll('[data-action]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.handleFragmentAction('personal', card.dataset.id, btn.dataset.action);
+        });
+      });
+    });
+  },
+
+  handleFragmentAction(source, id, action) {
+    const store = source === 'personal' ? Store : Store;
+    const fragment = (source === 'personal' ? Store.getPersonal() : Store.getUniverse()).find(f => f.id === id);
+    if (!fragment) return;
+
+    switch (action) {
+      case 'pin':
+        store.updatePersonal(id, { isPinned: !fragment.isPinned });
+        Animator.showToast(fragment.isPinned ? '已取消置顶' : '已置顶 📎');
+        break;
+      case 'archive':
+        store.updatePersonal(id, { isArchived: !fragment.isArchived });
+        Animator.showToast(fragment.isArchived ? '已取消归档' : '已归档 📦');
+        break;
+      case 'delete':
+        if (confirm('确定要擦掉这个碎片吗？( ´•̥̥̥ω•̥̥̥` )')) {
+          store.deletePersonal(id);
+          Animator.showToast('已删除 🧹');
+        }
+        return;
+    }
+    this.renderPersonal();
+  },
+
+  /* ---- 拾荒宇宙页 ---- */
+  renderUniverse() {
+    this.renderStars();
+    this.renderFloatingBalls();
+    this.updateSettings();
+  },
+
+  renderStars() {
+    const layer = document.getElementById('starsLayer');
+    if (layer.children.length > 0) return;
+
+    let html = '';
+    for (let i = 0; i < 40; i++) {
+      const x = Utils.randomInt(5, 95);
+      const y = Utils.randomInt(5, 90);
+      const delay = Utils.randomInt(0, 30) / 10;
+      const size = Utils.randomInt(4, 10);
+      html += `<svg class="star" style="left:${x}%;top:${y}%;width:${size}px;height:${size}px;animation-delay:${delay}s;color:${Utils.randomChoice(['#E8A8AB', '#98C0D8', '#A8CFA8', '#BFA8CF', '#D4C088'])}">
+        <use href="#icon-star"/>
+      </svg>`;
+    }
+    layer.innerHTML = html;
+  },
+
+  renderFloatingBalls() {
+    const container = document.getElementById('floatingBalls');
+    const list = Store.getUniverse().slice(0, 15);
+    const stats = document.getElementById('universeStats');
+    stats.textContent = `宇宙中漂浮着 ${list.length} 个碎片 ✨`;
+
+    container.innerHTML = list.map((f, i) => {
+      const x = Utils.randomInt(5, 85);
+      const y = Utils.randomInt(8, 70);
+      const size = Utils.randomInt(50, 80);
+      const dur = Utils.randomInt(5, 9);
+      const delay = Utils.randomInt(0, 40) / 10;
+      return `
+        <div class="floating-ball" data-id="${f.id}"
+             style="left:${x}%;top:${y}%;--drift-duration:${dur}s;--drift-delay:${delay}s">
+          <svg class="paper-ball" style="width:${size}px;height:${size}px" viewBox="0 0 100 100">
+            <use href="#icon-paperball"/>
+          </svg>
+        </div>
+      `;
+    }).join('');
+
+    container.querySelectorAll('.floating-ball').forEach(ball => {
+      ball.addEventListener('click', (e) => this.pickFragment(ball, e));
+    });
+  },
+
+  pickFragment(ballEl, event) {
+    const id = ballEl.dataset.id;
+    const wrap = document.getElementById('universeWrap');
+    const wrapRect = wrap.getBoundingClientRect();
+    const ballRect = ballEl.getBoundingClientRect();
+
+    const targetX = ballRect.left - wrapRect.left + ballRect.width / 2;
+    const targetY = ballRect.top - wrapRect.top + ballRect.height / 2;
+
+    const minerRect = document.querySelector('.miner-position').getBoundingClientRect();
+    const startX = minerRect.left - wrapRect.left + minerRect.width / 2;
+    const startY = minerRect.top - wrapRect.top + 10;
+
+    Animator.throwRope(startX, startY, targetX, targetY, ballEl, () => {
+      ballEl.style.opacity = '0';
+      ballEl.style.pointerEvents = 'none';
+      const fragment = Store.getUniverse().find(f => f.id === id);
+      if (fragment) this.showUniverseModal(fragment);
+    });
+  },
+
+  showUniverseModal(fragment) {
+    const modal = document.getElementById('universeModal');
+    const sticky = document.getElementById('modalSticky');
+    const body = document.getElementById('modalBody');
+
+    Utils.colors.forEach(c => sticky.classList.remove(c));
+    sticky.classList.add(fragment.color);
+
+    const settings = Store.getSettings();
+
+    body.innerHTML = `
+      <div class="fragment-content" style="font-size:16px">${this.escapeHtml(fragment.content)}</div>
+      <div class="fragment-card-tags" style="margin-bottom:8px">${this.renderTags(fragment.tags)}</div>
+      <div class="fragment-meta">
+        <span class="fragment-date">${Utils.formatDate(fragment.createdAt)} · 来自拾荒宇宙</span>
+      </div>
+
+      <div class="comments-section">
+        <div class="comments-title">留言 (${fragment.comments.length})</div>
+        <div class="comment-input-row">
+          <textarea class="comment-input" id="commentInput" placeholder="写下你想说的话..." maxlength="200"></textarea>
+          <button class="sketch-btn small secondary" id="submitCommentBtn">
+            <svg class="icon-svg small"><use href="#icon-send"/></svg>
+          </button>
+        </div>
+        <div class="comment-list" id="commentList">
+          ${this.renderComments(fragment.comments, settings.aiReplyEnabled)}
+        </div>
+      </div>
+    `;
+
+    modal.classList.add('active');
+
+    document.getElementById('submitCommentBtn').onclick = () => this.submitComment(fragment.id);
+    document.getElementById('commentInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        this.submitComment(fragment.id);
+      }
+    });
+  },
+
+  renderComments(comments, aiEnabled) {
+    if (comments.length === 0) {
+      return '<div style="text-align:center;color:var(--text-light);font-size:13px;padding:16px">还没有留言，来写下第一条吧</div>';
+    }
+    return comments.map(c => `
+      <div class="comment-item" data-cid="${c.id}">
+        <div class="comment-text">${this.escapeHtml(c.content)}</div>
+        <div class="comment-meta">
+          <span>${Utils.formatDate(c.createdAt)}</span>
+          ${aiEnabled && !c.aiReply ? `<button class="ai-reply-btn" data-cid="${c.id}"><svg class="icon-svg small" style="width:12px;height:12px;vertical-align:-2px"><use href="#icon-ai"/></svg> AI 暖心回复</button>` : ''}
+        </div>
+        ${c.aiReply ? `<div class="comment-ai-reply">🌸 ${this.escapeHtml(c.aiReply)}</div>` : ''}
+      </div>
+    `).join('');
+  },
+
+  submitComment(fragmentId) {
+    const input = document.getElementById('commentInput');
+    const content = input.value.trim();
+    if (!content) return;
+
+    const settings = Store.getSettings();
+    const comment = {
+      id: Utils.uuid(),
+      content,
+      aiReply: settings.aiReplyEnabled ? AIEngine.generateReply() : null,
+      createdAt: Date.now()
+    };
+
+    const fragment = Store.getUniverse().find(f => f.id === fragmentId);
+    if (fragment) {
+      fragment.comments.push(comment);
+      Store.updateUniverse(fragmentId, { comments: fragment.comments });
+
+      const listEl = document.getElementById('commentList');
+      listEl.innerHTML = this.renderComments(fragment.comments, settings.aiReplyEnabled);
+      input.value = '';
+      Animator.showToast('留言已送达 💌');
+    }
+  },
+
+  updateSettings() {
+    const toggle = document.getElementById('aiReplyToggle');
+    const settings = Store.getSettings();
+    toggle.checked = settings.aiReplyEnabled;
+  },
+
+  escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+};
+
+/* ============================================
+   主应用初始化
+   ============================================ */
+const App = {
+  init() {
+    this.bindHomeEvents();
+    this.bindPersonalEvents();
+    this.bindUniverseEvents();
+    this.bindModalEvents();
+    Router.init();
+  },
+
+  bindHomeEvents() {
+    const input = document.getElementById('fragmentInput');
+    const tagsPreview = document.getElementById('tagsPreview');
+
+    input.addEventListener('input', () => {
+      const text = input.value.trim();
+      const tags = AIEngine.classify(text);
+      if (text && tags.length > 0) {
+        tagsPreview.innerHTML = `<span class="tags-preview-label">AI 识别标签：</span>${Renderer.renderTags(tags)}`;
+      } else {
+        tagsPreview.innerHTML = `<span class="tags-preview-label">AI 识别标签：</span>`;
+      }
+    });
+
+    document.getElementById('savePersonalBtn').addEventListener('click', () => {
+      this.saveFragment('personal');
+    });
+
+    document.getElementById('saveUniverseBtn').addEventListener('click', () => {
+      this.saveFragment('universe');
+    });
+  },
+
+  saveFragment(source) {
+    const input = document.getElementById('fragmentInput');
+    const content = input.value.trim();
+
+    if (!content) {
+      Animator.showToast('先写点什么吧 ✍️');
+      input.focus();
+      return;
+    }
+
+    const tags = AIEngine.classify(content);
+    const fragment = {
+      id: Utils.uuid(),
+      content,
+      tags,
+      color: Utils.randomColor(),
+      createdAt: Date.now(),
+      isPinned: false,
+      isArchived: false,
+      source,
+      comments: []
+    };
+
+    if (source === 'personal') {
+      Store.addPersonal(fragment);
+      Animator.showToast('已存入你的拾荒袋 🎀');
+    } else {
+      Store.addUniverse(fragment);
+      Animator.showToast('已扔进拾荒宇宙 🌌');
+    }
+
+    input.value = '';
+    document.getElementById('tagsPreview').innerHTML = `<span class="tags-preview-label">AI 识别标签：</span>`;
+  },
+
+  bindPersonalEvents() {
+    document.querySelectorAll('#modeSwitch button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#modeSwitch button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        Renderer.currentMode = btn.dataset.mode;
+        Renderer.renderPersonal();
+      });
+    });
+
+    document.getElementById('showArchivedBtn').addEventListener('click', () => {
+      Renderer.showArchived = !Renderer.showArchived;
+      const btn = document.getElementById('showArchivedBtn');
+      btn.textContent = Renderer.showArchived ? '返回列表' : '查看归档';
+      if (!Renderer.showArchived) {
+        btn.innerHTML = `<svg class="icon-svg small"><use href="#icon-archive"/></svg> 查看归档`;
+      } else {
+        btn.innerHTML = `← 返回列表`;
+      }
+      Renderer.renderPersonal();
+    });
+
+    document.getElementById('prevFragmentBtn').addEventListener('click', () => {
+      Renderer.randomIndex = (Renderer.randomIndex - 1 + Renderer.randomList.length) % Renderer.randomList.length;
+      Renderer.renderPersonal();
+    });
+
+    document.getElementById('nextFragmentBtn').addEventListener('click', () => {
+      Renderer.randomIndex = (Renderer.randomIndex + 1) % Renderer.randomList.length;
+      Renderer.renderPersonal();
+    });
+
+    document.getElementById('shuffleBtn').addEventListener('click', () => {
+      Renderer.randomIndex = Utils.randomInt(0, Math.max(0, Renderer.randomList.length - 1));
+      Renderer.renderPersonal();
+    });
+  },
+
+  bindUniverseEvents() {
+    document.getElementById('aiReplyToggle').addEventListener('change', (e) => {
+      const settings = Store.getSettings();
+      settings.aiReplyEnabled = e.target.checked;
+      Store.saveSettings(settings);
+      Animator.showToast(settings.aiReplyEnabled ? 'AI暖心回复已开启 🌸' : 'AI暖心回复已关闭');
+    });
+  },
+
+  bindModalEvents() {
+    const modal = document.getElementById('universeModal');
+    document.getElementById('modalClose').addEventListener('click', () => {
+      modal.classList.remove('active');
+      setTimeout(() => Renderer.renderFloatingBalls(), 300);
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('active');
+        setTimeout(() => Renderer.renderFloatingBalls(), 300);
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.ai-reply-btn');
+      if (btn) {
+        const cid = btn.dataset.cid;
+        const listEl = document.getElementById('commentList');
+        const item = listEl.querySelector(`[data-cid="${cid}"]`);
+        if (item) {
+          const reply = AIEngine.generateReply();
+          const existing = item.querySelector('.comment-ai-reply');
+          if (existing) {
+            existing.textContent = '🌸 ' + reply;
+          } else {
+            const div = document.createElement('div');
+            div.className = 'comment-ai-reply';
+            div.textContent = '🌸 ' + reply;
+            item.appendChild(div);
+          }
+          btn.style.display = 'none';
+        }
+      }
+    });
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => App.init());
+</script>
+</body>
+</html>
